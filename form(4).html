@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formularz Rejestracyjny - Konferencja ELASTOMERY 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+:root {
+        --primary-color: #44d62c;
+        --background-color: #f4f7f6;
+        --form-background: #ffffff;
+        --text-color: #333;
+        --border-color: #ddd;
+        --header-text-color: #ffffff;
+    }
+
+    body {
+        font-family: 'Roboto', sans-serif;
+        background-color: var(--background-color);
+        color: var(--text-color);
+        margin: 0;
+        padding: 20px;
+        line-height: 1.6;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 20px auto;
+        background-color: var(--form-background);
+        padding: 30px 40px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    header {
+        text-align: center;
+        margin-bottom: 30px;
+        padding: 20px;
+        background-color: var(--primary-color);
+        color: var(--header-text-color);
+        border-radius: 8px 8px 0 0;
+        margin: -30px -40px 30px -40px;
+    }
+
+    h1 {
+        margin: 0;
+        font-size: 2em;
+    }
+
+    h2 {
+        font-size: 1.5em;
+        color: var(--primary-color);
+        border-bottom: 2px solid var(--primary-color);
+        padding-bottom: 10px;
+        margin-top: 40px;
+        margin-bottom: 20px;
+    }
+
+    .language-switcher {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+    }
+
+    .lang-btn {
+        background: none;
+        border: 1px solid var(--text-color);
+        color: var(--text-color);
+        padding: 5px 10px;
+        cursor: pointer;
+        font-size: 14px;
+        border-radius: 5px;
+        margin-left: 5px;
+    }
+
+    .lang-btn.active {
+        background-color: var(--primary-color);
+        color: var(--header-text-color);
+        border-color: var(--primary-color);
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-row {
+        display: flex;
+        gap: 20px;
+    }
+
+    .form-row .form-group {
+        flex: 1;
+    }
+
+    label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 8px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid var(--border-color);
+        border-radius: 5px;
+        font-size: 16px;
+        box-sizing: border-box;
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    .checkbox-group label {
+        font-weight: normal;
+    }
+
+    .checkbox-group {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+    .checkbox-group input {
+        margin-right: 10px;
+    }
+
+    .info-text {
+        font-size: 0.9em;
+        color: #666;
+        margin-bottom: 15px;
+    }
+
+    #invoice-data {
+        display: none;
+    }
+
+    .submit-button {
+        display: block;
+        width: 100%;
+        padding: 15px;
+        background-color: var(--primary-color);
+        color: var(--header-text-color);
+        border: none;
+        border-radius: 5px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        margin-top: 30px;
+    }
+
+    .submit-button:hover {
+        opacity: 0.9;
+    }
+
+    .required-star {
+        color: red;
+    }
+
+    @media (max-width: 600px) {
+        .form-row {
+            flex-direction: column;
+            gap: 0;
+        }
+        .container {
+            padding: 20px;
+        }
+        header {
+            margin: -20px -20px 20px -20px;
+        }
+    }
+
+</style>
+</head>
+<body>
+<div class="language-switcher">
+    <button id="lang-pl" class="lang-btn active">PL</button>
+    <button id="lang-en" class="lang-btn">EN</button>
+</div>
+
+<div class="container">
+    <header>
+        <h1 data-lang-key="formTitle">Formularz Rejestracyjny – Konferencja ELASTOMERY 2026</h1>
+    </header>
+
+    <form id="registration-form">
+
+        <!-- SEKCJA 1: STATUS I OPŁATA -->
+        <h2 data-lang-key="section1Title">1. Status uczestnika i opłata rejestracyjna</h2>
+        <p class="info-text" data-lang-key="section1Info">
+            Prosimy o wybranie opcji, która Pana/Panią dotyczy. System automatycznie dopasuje opłatę. Osoby rejestrujące się przed decyzją o przyznaniu dofinansowania z programu „Wektory Nauki” mają zagwarantowaną niższą z dwóch możliwych stawek opłaty.
+        </p>
+        <div class="form-group">
+            <label for="participant-status" data-lang-key="participantStatusLabel">Status uczestnika<span class="required-star">*</span></label>
+            <select id="participant-status" required>
+                <option value="" data-lang-key="selectOption">-- Wybierz --</option>
+                <option value="standard" data-lang-key="statusStandard">Uczestnik standardowy</option>
+                <option value="student" data-lang-key="statusStudent">Doktorant / Student</option>
+                <option value="speaker" data-lang-key="statusSpeaker">Prelegent</option>
+                <option value="media" data-lang-key="statusMedia">Przedstawiciel mediów</option>
+                <option value="sponsor" data-lang-key="statusSponsor">Sponsor (główny/złoty/srebrny/brązowy)</option>
+                <option value="committee" data-lang-key="statusCommittee">Członek Komitetu Naukowego / Organizator</option>
+            </select>
+        </div>
+
+        <!-- SEKCJA 2: DANE UCZESTNIKA -->
+        <h2 data-lang-key="section2Title">2. Dane uczestnika</h2>
+        <div class="form-group">
+            <label for="academic-title" data-lang-key="academicTitleLabel">Tytuł zawodowy / stopień naukowy / tytuł profesora</label>
+            <input type="text" id="academic-title">
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="first-name" data-lang-key="firstNameLabel">Imię<span class="required-star">*</span></label>
+                <input type="text" id="first-name" required>
+            </div>
+            <div class="form-group">
+                <label for="last-name" data-lang-key="lastNameLabel">Nazwisko<span class="required-star">*</span></label>
+                <input type="text" id="last-name" required>
+            </div>
+        </div>
+        <div class="form-row">
+             <div class="form-group">
+                <label for="email" data-lang-key="emailLabel">Adres e-mail<span class="required-star">*</span></label>
+                <input type="email" id="email" required>
+            </div>
+            <div class="form-group">
+                <label for="phone" data-lang-key="phoneLabel">Telefon kontaktowy<span class="required-star">*</span></label>
+                <input type="tel" id="phone" required>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="affiliation" data-lang-key="affiliationLabel">Firma / Instytucja (Afiliacja)<span class="required-star">*</span></label>
+                <input type="text" id="affiliation" required>
+            </div>
+             <div class="form-group">
+                <label for="position" data-lang-key="positionLabel">Stanowisko</label>
+                <input type="text" id="position">
+            </div>
+        </div>
+
+        <!-- SEKCJA 3: DANE DO FAKTURY -->
+        <div id="invoice-data">
+            <h2 data-lang-key="section3Title">3. Dane do faktury</h2>
+             <div class="form-group">
+                <label for="invoice-name" data-lang-key="invoiceNameLabel">Pełna nazwa firmy/instytucji<span class="required-star">*</span></label>
+                <input type="text" id="invoice-name" class="invoice-field">
+            </div>
+            <div class="form-group">
+                <label for="invoice-nip" data-lang-key="invoiceNipLabel">NIP<span class="required-star">*</span></label>
+                <input type="text" id="invoice-nip" class="invoice-field">
+            </div>
+             <div class="form-group">
+                <label for="invoice-address" data-lang-key="invoiceAddressLabel">Ulica i numer<span class="required-star">*</span></label>
+                <input type="text" id="invoice-address" class="invoice-field">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="invoice-zip" data-lang-key="invoiceZipLabel">Kod pocztowy<span class="required-star">*</span></label>
+                    <input type="text" id="invoice-zip" class="invoice-field">
+                </div>
+                <div class="form-group">
+                    <label for="invoice-city" data-lang-key="invoiceCityLabel">Miejscowość<span class="required-star">*</span></label>
+                    <input type="text" id="invoice-city" class="invoice-field">
+                </div>
+            </div>
+             <div class="form-group">
+                <label for="invoice-country" data-lang-key="invoiceCountryLabel">Kraj<span class="required-star">*</span></label>
+                <input type="text" id="invoice-country" class="invoice-field">
+            </div>
+        </div>
+
+        <!-- SEKCJA 4: ZGŁOSZENIE WYSTĄPIENIA -->
+        <h2 data-lang-key="section4Title">4. Zgłoszenie wystąpienia</h2>
+        <p class="info-text" data-lang-key="section4Info">
+            Informujemy, że ostateczny przydział formy i czasu wystąpienia zależy od decyzji Komitetu Naukowego. Poniższe wybory traktowane są jako preferowane.
+        </p>
+        <div class="form-group">
+            <label for="presentation-title" data-lang-key="presentationTitleLabel">Tytuł wystąpienia</label>
+            <input type="text" id="presentation-title">
+        </div>
+        <div class="form-group">
+            <label data-lang-key="presentationFormatLabel">Preferowana forma prezentacji</label>
+            <div class="checkbox-group">
+                <input type="radio" id="format-lecture" name="presentation-format" value="lecture">
+                <label for="format-lecture" data-lang-key="formatLecture">Wykład (ok. 30 minut)</label>
+            </div>
+             <div class="checkbox-group">
+                <input type="radio" id="format-talk" name="presentation-format" value="talk">
+                <label for="format-talk" data-lang-key="formatTalk">Komunikat ustny (ok. 15 minut)</label>
+            </div>
+             <div class="checkbox-group">
+                <input type="radio" id="format-poster" name="presentation-format" value="poster">
+                <label for="format-poster" data-lang-key="formatPoster">Poster</label>
+            </div>
+        </div>
+        <div class="form-group">
+            <label data-lang-key="thematicTrackLabel">Preferowana ścieżka tematyczna</label>
+            <select id="thematic-track">
+                <option value="" data-lang-key="selectOption">-- Wybierz --</option>
+                <option value="Perspektywy i innowacje" data-lang-key="track1">Perspektywy i innowacje</option>
+                <option value="Fizykochemia i modyfikacja" data-lang-key="track2">Fizykochemia i modyfikacja</option>
+                <option value="Napełniacze" data-lang-key="track3">Napełniacze</option>
+                <option value="Degradacja i stabilizacja" data-lang-key="track4">Degradacja i stabilizacja</option>
+                <option value="Procesy technologiczne" data-lang-key="track5">Procesy technologiczne</option>
+                <option value="Badania surowców i wyrobów" data-lang-key="track6">Badania surowców i wyrobów</option>
+                <option value="Dewulkanizacja i recykling" data-lang-key="track7">Dewulkanizacja i recykling</option>
+                <option value="Zrównoważony rozwój" data-lang-key="track8">Zrównoważony rozwój</option>
+            </select>
+        </div>
+        <div class="form-group">
+             <div class="checkbox-group">
+                <input type="checkbox" id="publication-interest">
+                <label for="publication-interest" data-lang-key="publicationInterestLabel">Jestem wstępnie zainteresowany(-a) opublikowaniem pełnego tekstu pracy w monografii „KGK, Przemysł Chemiczny, Polimery” lub w materiałach proceedings.</label>
+            </div>
+        </div>
+
+        <!-- SEKCJA 5: WYDARZENIA TOWARZYSZĄCE -->
+        <h2 data-lang-key="section5Title">5. Wydarzenia towarzyszące i dodatkowe informacje</h2>
+         <div class="form-group">
+             <div class="checkbox-group">
+                <input type="checkbox" id="gala-dinner">
+                <label for="gala-dinner" data-lang-key="galaDinnerLabel">Potwierdzam chęć udziału w uroczystej kolacji (udział bezpłatny).</label>
+            </div>
+             <div class="checkbox-group">
+                <input type="checkbox" id="disability-support">
+                <label for="disability-support" data-lang-key="disabilitySupportLabel">Proszę o kontakt w sprawie omówienia dostępnych form wsparcia.</label>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="additional-comments" data-lang-key="additionalCommentsLabel">Dodatkowe uwagi lub pytania</label>
+            <textarea id="additional-comments" placeholder-key="additionalCommentsPlaceholder"></textarea>
+        </div>
+
+        <!-- SEKCJA 7: ZGODY RODO -->
+        <h2 data-lang-key="section7Title">7. Zgody i oświadczenia (RODO)</h2>
+        <p class="info-text" data-lang-key="section7Info">
+            Pełna treść klauzuli informacyjnej dotyczącej przetwarzania danych osobowych dostępna jest pod tym linkiem: [link do klauzuli na stronie]
+        </p>
+        <div class="form-group">
+            <div class="checkbox-group">
+                <input type="checkbox" id="consent-terms" required>
+                <label for="consent-terms" data-lang-key="consentTermsLabel"><span class="required-star">*</span> Oświadczam, że zapoznałem(-am) się z Regulaminem Konferencji oraz Klauzulą informacyjną RODO i akceptuję ich postanowienia. Wyrażam zgodę na przetwarzanie moich danych osobowych przez Organizatorów w zakresie niezbędnym do organizacji i przeprowadzenia Konferencji ELASTOMERY 2026.</label>
+            </div>
+             <div class="checkbox-group">
+                <input type="checkbox" id="consent-image">
+                <label for="consent-image" data-lang-key="consentImageLabel">Wyrażam zgodę na utrwalanie i nieodpłatne rozpowszechnianie mojego wizerunku (w formie zdjęć i nagrań wideo) w materiałach sprawozdawczych i promocyjnych Organizatorów.</label>
+            </div>
+             <div class="checkbox-group">
+                <input type="checkbox" id="consent-streaming">
+                <label for="consent-streaming" data-lang-key="consentStreamingLabel">Wyrażam zgodę na utrwalenie i rozpowszechnianie mojego wizerunku oraz głosu w ramach transmisji online sesji popularnonaukowej, która będzie realizowana podczas Konferencji.</label>
+            </div>
+             <div class="checkbox-group">
+                <input type="checkbox" id="consent-future">
+                <label for="consent-future" data-lang-key="consentFutureLabel">Wyrażam zgodę na otrzymywanie od Organizatorów informacji na temat przyszłych edycji Konferencji drogą elektroniczną.</label>
+            </div>
+        </div>
+
+        <button type="submit" class="submit-button" data-lang-key="submitButton">Wygeneruj i pobierz PDF z potwierdzeniem</button>
+    </form>
+</div>
+
+<!-- Biblioteki do generowania PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+
+<script>
+    // BAZA TŁUMACZEŃ
+    const translations = {
+        pl: {
+            formTitle: "Formularz Rejestracyjny – Konferencja ELASTOMERY 2026",
+            section1Title: "1. Status uczestnika i opłata rejestracyjna",
+            section1Info: "Prosimy o wybranie opcji, która Pana/Panią dotyczy. System automatycznie dopasuje opłatę. Osoby rejestrujące się przed decyzją o przyznaniu dofinansowania z programu „Wektory Nauki” mają zagwarantowaną niższą z dwóch możliwych stawek opłaty.",
+            participantStatusLabel: "Status uczestnika",
+            selectOption: "-- Wybierz --",
+            statusStandard: "Uczestnik standardowy",
+            statusStudent: "Doktorant / Student",
+            statusSpeaker: "Prelegent",
+            statusMedia: "Przedstawiciel mediów",
+            statusSponsor: "Sponsor (główny/złoty/srebrny/brązowy)",
+            statusCommittee: "Członek Komitetu Naukowego / Organizator",
+            section2Title: "2. Dane uczestnika",
+            academicTitleLabel: "Tytuł zawodowy / stopień naukowy / tytuł profesora",
+            firstNameLabel: "Imię",
+            lastNameLabel: "Nazwisko",
+            emailLabel: "Adres e-mail",
+            phoneLabel: "Telefon kontaktowy",
+            affiliationLabel: "Firma / Instytucja (Afiliacja)",
+            positionLabel: "Stanowisko",
+            section3Title: "3. Dane do faktury",
+            invoiceNameLabel: "Pełna nazwa firmy/instytucji",
+            invoiceNipLabel: "NIP",
+            invoiceAddressLabel: "Ulica i numer",
+            invoiceZipLabel: "Kod pocztowy",
+            invoiceCityLabel: "Miejscowość",
+            invoiceCountryLabel: "Kraj",
+            section4Title: "4. Zgłoszenie wystąpienia",
+            section4Info: "Informujemy, że ostateczny przydział formy i czasu wystąpienia zależy od decyzji Komitetu Naukowego. Poniższe wybory traktowane są jako preferowane.",
+            presentationTitleLabel: "Tytuł wystąpienia",
+            presentationFormatLabel: "Preferowana forma prezentacji",
+            formatLecture: "Wykład (ok. 30 minut)",
+            formatTalk: "Komunikat ustny (ok. 15 minut)",
+            formatPoster: "Poster",
+            thematicTrackLabel: "Preferowana ścieżka tematyczna",
+            track1: "Perspektywy i innowacje",
+            track2: "Fizykochemia i modyfikacja",
+            track3: "Napełniacze",
+            track4: "Degradacja i stabilizacja",
+            track5: "Procesy technologiczne",
+            track6: "Badania surowców i wyrobów",
+            track7: "Dewulkanizacja i recykling",
+            track8: "Zrównoważony rozwój",
+            publicationInterestLabel: "Jestem wstępnie zainteresowany(-a) opublikowaniem pełnego tekstu pracy w monografii „KGK, Przemysł Chemiczny, Polimery” lub w materiałach proceedings.",
+            section5Title: "5. Wydarzenia towarzyszące i dodatkowe informacje",
+            galaDinnerLabel: "Potwierdzam chęć udziału w uroczystej kolacji (udział bezpłatny).",
+            disabilitySupportLabel: "Proszę o kontakt w sprawie omówienia dostępnych form wsparcia.",
+            additionalCommentsLabel: "Dodatkowe uwagi lub pytania",
+            additionalCommentsPlaceholder: "(np. inne istotne kwestie organizacyjne)",
+            section7Title: "7. Zgody i oświadczenia (RODO)",
+            section7Info: "Pełna treść klauzuli informacyjnej dotyczącej przetwarzania danych osobowych dostępna jest pod tym linkiem: [link do klauzuli na stronie]",
+            consentTermsLabel: "Oświadczam, że zapoznałem(-am) się z Regulaminem Konferencji oraz Klauzulą informacyjną RODO i akceptuję ich postanowienia. Wyrażam zgodę na przetwarzanie moich danych osobowych przez Organizatorów w zakresie niezbędnym do organizacji i przeprowadzenia Konferencji ELASTOMERY 2026.",
+            consentImageLabel: "Wyrażam zgodę na utrwalanie i nieodpłatne rozpowszechnianie mojego wizerunku (w formie zdjęć i nagrań wideo) w materiałach sprawozdawczych i promocyjnych Organizatorów.",
+            consentStreamingLabel: "Wyrażam zgodę na utrwalenie i rozpowszechnianie mojego wizerunku oraz głosu w ramach transmisji online sesji popularnonaukowej, która będzie realizowana podczas Konferencji.",
+            consentFutureLabel: "Wyrażam zgodę na otrzymywanie od Organizatorów informacji na temat przyszłych edycji Konferencji drogą elektroniczną.",
+            submitButton: "Wygeneruj i pobierz PDF z potwierdzeniem",
+            pdfTitle: "Potwierdzenie Rejestracji",
+            pdfSubtitle: "Konferencja ELASTOMERY 2026",
+            pdfYes: "Tak",
+            pdfNo: "Nie",
+            pdfNotProvided: "Nie podano",
+            pdfConsentGiven: "Wyrażono zgodę",
+            pdfConsentNotGiven: "Nie wyrażono zgody",
+            pdfQrCodeHeader: "Identyfikator Uczestnika (Kod QR)",
+            pdfBadgeInstructions: "Instrukcja: Wytnij wzdłuż zewnętrznej linii, a następnie złóż dwukrotnie wzdłuż linii przerywanych.",
+            pdfBadgeFront: "PRZÓD IDENTYFIKATORA",
+            pdfBadgeBack: "ODWRÓT IDENTYFIKATORA"
+        },
+        en: {
+            formTitle: "Registration Form - ELASTOMERY 2026 Conference",
+            section1Title: "1. Participant Status and Registration Fee",
+            section1Info: "Please select the option that applies to you. The system will automatically adjust the fee. Persons registering before the decision on funding from the 'Wektory Nauki' program is made are guaranteed the lower of the two possible rates.",
+            participantStatusLabel: "Participant status",
+            selectOption: "-- Select --",
+            statusStandard: "Regular participant",
+            statusStudent: "PhD Student / Student",
+            statusSpeaker: "Speaker",
+            statusMedia: "Press / Media",
+            statusSponsor: "Sponsor (Title/Gold/Silver/Bronze)",
+            statusCommittee: "Scientific Committee Member / Organizer",
+            section2Title: "2. Participant Data",
+            academicTitleLabel: "Professional / academic degree / title",
+            firstNameLabel: "First Name",
+            lastNameLabel: "Last Name",
+            emailLabel: "E-mail Address",
+            phoneLabel: "Contact Phone",
+            affiliationLabel: "Company / Institution (Affiliation)",
+            positionLabel: "Position",
+            section3Title: "3. Invoice Data",
+            invoiceNameLabel: "Full company/institution name",
+            invoiceNipLabel: "VAT ID",
+            invoiceAddressLabel: "Street and number",
+            invoiceZipLabel: "Postal code",
+            invoiceCityLabel: "City",
+            invoiceCountryLabel: "Country",
+            section4Title: "4. Presentation Submission",
+            section4Info: "Please note that the final assignment of the presentation form and time depends on the decision of the Scientific Committee. The selections below are treated as preferences.",
+            presentationTitleLabel: "Presentation Title",
+            presentationFormatLabel: "Preferred presentation format",
+            formatLecture: "Lecture (approx. 30 min)",
+            formatTalk: "Oral communication (approx. 15 min)",
+            formatPoster: "Poster",
+            thematicTrackLabel: "Preferred thematic track",
+            track1: "Perspectives & Innovation",
+            track2: "Physicochemistry & Modification",
+            track3: "Fillers",
+            track4: "Degradation & Stabilization",
+            track5: "Processing",
+            track6: "Raw Materials & Products Testing",
+            track7: "Devulcanization & Recycling",
+            track8: "Sustainable Development",
+            publicationInterestLabel: "I am preliminarily interested in publishing the full text of my paper in the monograph 'KGK, Przemysł Chemiczny, Polimery' or in the proceedings.",
+            section5Title: "5. Accompanying Events and Additional Information",
+            galaDinnerLabel: "I confirm my wish to participate in the gala dinner (participation is free of charge).",
+            disabilitySupportLabel: "Please contact me to discuss available support options.",
+            additionalCommentsLabel: "Additional comments or questions",
+            additionalCommentsPlaceholder: "(e.g., other relevant organizational matters)",
+            section7Title: "7. Consents and Statements (GDPR)",
+            section7Info: "The full text of the information clause on the processing of personal data is available at this link: [link to the clause on the website]",
+            consentTermsLabel: "I declare that I have read the Conference Regulations and the GDPR Information Clause and accept their provisions. I consent to the processing of my personal data by the Organizers to the extent necessary for the organization and conduct of the ELASTOMERY 2026 Conference.",
+            consentImageLabel: "I consent to the recording and free dissemination of my image (in the form of photos and video recordings) in the Organizers' reporting and promotional materials.",
+            consentStreamingLabel: "I consent to the recording and dissemination of my image and voice as part of the online broadcast of the popular science session, which will be held during the Conference.",
+            consentFutureLabel: "I consent to receive information from the Organizers about future editions of the Conference by electronic means.",
+            submitButton: "Generate and Download PDF Confirmation",
+            pdfTitle: "Registration Confirmation",
+            pdfSubtitle: "ELASTOMERY 2026 Conference",
+            pdfYes: "Yes",
+            pdfNo: "No",
+            pdfNotProvided: "Not provided",
+            pdfConsentGiven: "Consent given",
+            pdfConsentNotGiven: "Consent not given",
+            pdfQrCodeHeader: "Participant Identifier (QR Code)",
+            pdfBadgeInstructions: "Instruction: Cut along the outer line, then fold twice along the dashed lines.",
+            pdfBadgeFront: "BADGE FRONT",
+            pdfBadgeBack: "BADGE BACK"
+        }
+    };
+
+    // FUNKCJA ZMIANY JĘZYKA
+    let currentLang = 'pl';
+
+    function setLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        document.querySelectorAll('[data-lang-key]').forEach(el => {
+            const key = el.getAttribute('data-lang-key');
+            if (translations[lang][key]) {
+                el.textContent = translations[lang][key];
+            }
+        });
+         document.querySelectorAll('[placeholder-key]').forEach(el => {
+            const key = el.getAttribute('placeholder-key');
+            if (translations[lang][key]) {
+                el.placeholder = translations[lang][key];
+            }
+        });
+
+        document.getElementById('lang-pl').classList.toggle('active', lang === 'pl');
+        document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+    }
+
+    document.getElementById('lang-pl').addEventListener('click', () => setLanguage('pl'));
+    document.getElementById('lang-en').addEventListener('click', () => setLanguage('en'));
+
+    // LOGIKA DYNAMICZNEGO FORMULARZA
+    const participantStatusEl = document.getElementById('participant-status');
+    const invoiceDataEl = document.getElementById('invoice-data');
+    const invoiceFields = document.querySelectorAll('.invoice-field');
+    const paidStatuses = ['standard', 'student', 'speaker'];
+
+    participantStatusEl.addEventListener('change', () => {
+        const isPaid = paidStatuses.includes(participantStatusEl.value);
+        invoiceDataEl.style.display = isPaid ? 'block' : 'none';
+        invoiceFields.forEach(field => {
+            field.required = isPaid;
+        });
+    });
+
+    // LOGIKA GENEROWANIA PDF
+    const form = document.getElementById('registration-form');
+    form.addEventListener('submit', function(event) {
+        // --- KRYTYCZNA POPRAWKA --- Zatrzymuje domyślne odświeżanie strony
+        event.preventDefault();
+
+        // Zbieranie danych
+        const data = {
+            status: participantStatusEl.options[participantStatusEl.selectedIndex].text,
+            isPaid: paidStatuses.includes(participantStatusEl.value),
+            academicTitle: document.getElementById('academic-title').value,
+            firstName: document.getElementById('first-name').value,
+            lastName: document.getElementById('last-name').value,
+            email: document.getElementById('email').value,
+            phone: document.getElementById('phone').value,
+            affiliation: document.getElementById('affiliation').value,
+            position: document.getElementById('position').value,
+            invoiceName: document.getElementById('invoice-name').value,
+            invoiceNip: document.getElementById('invoice-nip').value,
+            invoiceAddress: document.getElementById('invoice-address').value,
+            invoiceZip: document.getElementById('invoice-zip').value,
+            invoiceCity: document.getElementById('invoice-city').value,
+            invoiceCountry: document.getElementById('invoice-country').value,
+            presentationTitle: document.getElementById('presentation-title').value,
+            presentationFormat: document.querySelector('input[name="presentation-format"]:checked') ?
+                document.querySelector('input[name="presentation-format"]:checked').parentElement.querySelector('label').textContent.trim() : null,
+            thematicTrack: document.getElementById('thematic-track').value,
+            publicationInterest: document.getElementById('publication-interest').checked,
+            galaDinner: document.getElementById('gala-dinner').checked,
+            disabilitySupport: document.getElementById('disability-support').checked,
+            additionalComments: document.getElementById('additional-comments').value,
+            consentTerms: document.getElementById('consent-terms').checked,
+            consentImage: document.getElementById('consent-image').checked,
+            consentStreaming: document.getElementById('consent-streaming').checked,
+            consentFuture: document.getElementById('consent-future').checked
+        };
+
+        // Przygotowanie treści do kodu QR
+        const qrContent = `Name: ${data.firstName} ${data.lastName}\nAffiliation: ${data.affiliation}\nStatus: ${data.status}\nEmail: ${data.email}`;
+        const cmToPt = (cm) => cm * 28.3465;
+
+        // Definicja dokumentu PDF
+        function createDocDefinition(langData) {
+
+            const createDataRow = (label, value) => [{text: label, bold: true, color: '#555'}, value || langData.pdfNotProvided];
+
+            const createConsentBlock = (label, consented) => ({
+                margin: [0, 2, 0, 2],
+                table: { widths: ['*', 'auto'], body: [[
+                    { text: label, style: 'consentText', border: [false, false, false, false] },
+                    { text: consented ? langData.pdfConsentGiven : langData.pdfConsentNotGiven, bold: true, color: consented ? 'green' : '#a0a0a0', border: [false, false, false, false] }
+                ]]},
+                layout: 'noBorders'
+            });
+
+            // --- PODSUMOWANIE REJESTRACJI (STRONA 1) ---
+            let content = [
+                { text: langData.pdfTitle, style: 'header' },
+                { text: langData.pdfSubtitle, style: 'subheader' },
+                { text: new Date().toLocaleString(), alignment: 'right', style: 'date' },
+
+                { canvas: [{ type: 'line', x1: 0, y1: 5, x2: 515, y2: 5, lineWidth: 1, lineColor: '#eeeeee' }], margin: [0, 10, 0, 10]},
+
+                { text: langData.section1Title, style: 'sectionHeader' },
+                { table: { widths: [150, '*'], body: [ createDataRow(`${langData.participantStatusLabel}:`, data.status) ] }, layout: 'noBorders'},
+
+                { text: langData.section2Title, style: 'sectionHeader' },
+                {
+                    columns: [
+                        {
+                            width: '50%',
+                            stack: [
+                                 { table: { widths: ['auto', '*'], body: [ createDataRow(`${langData.firstNameLabel}:`, data.firstName) ] }, layout: 'noBorders'},
+                                 { table: { widths: ['auto', '*'], body: [ createDataRow(`${langData.emailLabel}:`, data.email) ] }, layout: 'noBorders'},
+                                 { table: { widths: ['auto', '*'], body: [ createDataRow(`${langData.affiliationLabel}:`, data.affiliation) ] }, layout: 'noBorders'},
+                            ]
+                        },
+                         {
+                            width: '50%',
+                            stack: [
+                                 { table: { widths: ['auto', '*'], body: [ createDataRow(`${langData.lastNameLabel}:`, data.lastName) ] }, layout: 'noBorders'},
+                                 { table: { widths: ['auto', '*'], body: [ createDataRow(`${langData.phoneLabel}:`, data.phone) ] }, layout: 'noBorders'},
+                                 { table: { widths: ['auto', '*'], body: [ createDataRow(`${langData.positionLabel}:`, data.position) ] }, layout: 'noBorders'},
+                            ]
+                        }
+                    ],
+                    columnGap: 20
+                },
+            ];
+
+            if (data.isPaid) {
+                content.push({ text: langData.section3Title, style: 'sectionHeader' });
+                content.push(
+                    { table: { widths: [150, '*'], body: [ createDataRow(`${langData.invoiceNameLabel}:`, data.invoiceName) ] }, layout: 'noBorders'},
+                    { table: { widths: [150, '*'], body: [ createDataRow(`${langData.invoiceNipLabel}:`, data.invoiceNip) ] }, layout: 'noBorders'},
+                    { table: { widths: [150, '*'], body: [ createDataRow(`${langData.invoiceAddressLabel}:`, `${data.invoiceAddress}, ${data.invoiceZip} ${data.invoiceCity}`) ] }, layout: 'noBorders'}
+                );
+            }
+
+            if (data.presentationTitle) {
+                 content.push({ text: langData.section4Title, style: 'sectionHeader' });
+                 content.push(
+                    { table: { widths: [150, '*'], body: [ createDataRow(`${langData.presentationTitleLabel}:`, data.presentationTitle) ] }, layout: 'noBorders'},
+                    { table: { widths: [150, '*'], body: [ createDataRow(`${langData.presentationFormatLabel}:`, data.presentationFormat) ] }, layout: 'noBorders'},
+                    { table: { widths: [150, '*'], body: [ createDataRow(`${langData.thematicTrackLabel}:`, data.thematicTrack) ] }, layout: 'noBorders'},
+                    createConsentBlock(langData.publicationInterestLabel, data.publicationInterest)
+                 );
+            }
+
+            content.push({ text: langData.section5Title, style: 'sectionHeader' });
+            content.push(
+                createConsentBlock(langData.galaDinnerLabel, data.galaDinner),
+                createConsentBlock(langData.disabilitySupportLabel, data.disabilitySupport)
+            );
+
+            if (data.additionalComments) {
+                content.push({text: `${langData.additionalCommentsLabel}:`, bold: true, margin: [0, 10, 0, 5], color: '#555'});
+                content.push({text: data.additionalComments, style: 'comments'});
+            }
+
+            content.push({ text: langData.section7Title, style: 'sectionHeader' });
+            content.push(
+                createConsentBlock(langData.consentTermsLabel, data.consentTerms),
+                createConsentBlock(langData.consentImageLabel, data.consentImage),
+                createConsentBlock(langData.consentStreamingLabel, data.consentStreaming),
+                createConsentBlock(langData.consentFutureLabel, data.consentFuture)
+            );
+
+            // --- STRONA IDENTYFIKATORA ---
+            const badgePage = {
+                pageBreak: 'before',
+                // Linie pomocnicze rysowane jako pierwsze
+                canvas: [
+                    // Linia zgięcia pozioma
+                    { type: 'line', x1: 0, y1: 421, x2: 595, y2: 421, lineWidth: 0.5, dash: { length: 5 }, lineColor: '#aaaaaa' },
+                    // Linia zgięcia pionowa
+                    { type: 'line', x1: 297.5, y1: 0, x2: 297.5, y2: 842, lineWidth: 0.5, dash: { length: 5 }, lineColor: '#aaaaaa' }
+                ],
+                // Tabela 2x2 do pozycjonowania kwadrantów
+                table: {
+                    widths: ['*', '*'],
+                    heights: ['*', '*'],
+                    body: [
+                        // --- Górny wiersz ---
+                        [
+                            // Kwadrant 1 (lewy-górny) - Instrukcje
+                            {
+                                text: langData.pdfBadgeInstructions,
+                                style: 'badgeInstructions',
+                                alignment: 'center',
+                                margin: [10, 10, 10, 10]
+                            },
+                            // Kwadrant 2 (prawy-górny) - Odwrotna strona z QR
+                            {
+                                stack: [
+                                    { text: langData.pdfSubtitle, style: 'badgeConferenceTitle' },
+                                    { qr: qrContent, fit: cmToPt(5), alignment: 'center', margin: [0, 20, 0, 0] }
+                                ],
+                                alignment: 'center',
+                                rotation: 180 // OBRÓT O 180 STOPNI
+                            }
+                        ],
+                        // --- Dolny wiersz ---
+                        [
+                            // Kwadrant 3 (lewy-dolny) - Pusty
+                            { text: '' },
+                            // Kwadrant 4 (prawy-dolny) - Przód identyfikatora
+                            {
+                                stack: [
+                                    { text: langData.pdfSubtitle, style: 'badgeConferenceTitle' },
+                                    { text: `${data.firstName} ${data.lastName}`, style: 'badgeName' },
+                                    { text: data.affiliation, style: 'badgeAffiliation' }
+                                ],
+                                alignment: 'center'
+                            }
+                        ]
+                    ]
+                },
+                layout: {
+                    // Funkcja do centrowania zawartości w komórkach
+                    vAlign: 'middle',
+                    // Usunięcie ramek tabeli
+                    hLineWidth: () => 0, vLineWidth: () => 0,
+                }
+            };
+
+            content.push(badgePage);
+
+            return {
+                content: content,
+                styles: {
+                    header: { fontSize: 24, bold: true, color: '#44d62c', alignment: 'center'},
+                    subheader: { fontSize: 18, bold: true, color: '#333333', alignment: 'center', margin: [0, 0, 0, 10] },
+                    date: { fontSize: 9, color: 'gray', margin: [0, 0, 0, 10] },
+                    sectionHeader: { fontSize: 14, bold: true, color: '#44d62c', margin: [0, 15, 0, 8] },
+                    consentText: { italics: true, color: '#555', fontSize: 9 },
+                    comments: { italics: true, color: '#333', margin: [0, 0, 0, 10] },
+                    // Style dla identyfikatora
+                    badgeConferenceTitle: { fontSize: 16, bold: true, color: '#333', margin: [0, 0, 0, 15] },
+                    badgeName: { fontSize: 24, bold: true, color: '#44d62c', margin: [0, 0, 0, 8] },
+                    badgeAffiliation: { fontSize: 14, color: '#555' },
+                    badgeInstructions: { fontSize: 9, color: '#aaaaaa', italics: true }
+                },
+                defaultStyle: { font: 'Roboto', fontSize: 10, lineHeight: 1.25 },
+                pageMargins: [ 40, 40, 40, 40 ]
+            };
+        }
+
+        const docDefinition = createDocDefinition(translations[currentLang]);
+
+        const date = new Date().toISOString().slice(0, 10);
+        const filename = `Rejestracja_ELASTOMERY_2026_${data.firstName}_${data.lastName}_${date}.pdf`;
+
+        pdfMake.createPdf(docDefinition).download(filename);
+    });
+
+    // Inicjalizacja języka
+    setLanguage('pl');
+
+</script>
+</body>
+</html>
